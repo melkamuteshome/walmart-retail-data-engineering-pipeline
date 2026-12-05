@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: walmart_raw
+    database: WALMART_DB
+    schema: RAW
+    description: Raw Walmart retail source data.
+
+    tables:
+      - name: stores_raw
+        description: Store master data.
+
+      - name: fact_raw
+        description: Weekly economic and promotional data.
+
+      - name: department_raw
+        description: Weekly department-level sales data.

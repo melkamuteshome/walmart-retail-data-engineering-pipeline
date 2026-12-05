@@ -1,0 +1,30 @@
+SELECT
+    STORE_ID,
+    DEPT_ID,
+    DATE_ID,
+    FACT_VERSION_ID,
+    VRSN_START_DATE,
+    VRSN_END_DATE,
+    IS_CURRENT
+
+FROM {{ ref('walmart_fact_table') }}
+
+WHERE
+    VRSN_START_DATE IS NULL
+
+    OR IS_CURRENT IS NULL
+
+    OR (
+        VRSN_END_DATE IS NOT NULL
+        AND VRSN_END_DATE <= VRSN_START_DATE
+    )
+
+    OR (
+        IS_CURRENT = TRUE
+        AND VRSN_END_DATE IS NOT NULL
+    )
+
+    OR (
+        IS_CURRENT = FALSE
+        AND VRSN_END_DATE IS NULL
+    )

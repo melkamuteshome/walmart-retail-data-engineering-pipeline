@@ -1,0 +1,40 @@
+{{
+    config(
+        materialized='table'
+    )
+}}
+
+SELECT
+    STORE_ID,
+    DEPT_ID,
+    DATE_ID,
+    STORE_SIZE,
+    STORE_WEEKLY_SALES,
+    FUEL_PRICE,
+    TEMPERATURE,
+    UNEMPLOYMENT,
+    CPI,
+    MARKDOWN1,
+    MARKDOWN2,
+    MARKDOWN3,
+    MARKDOWN4,
+    MARKDOWN5,
+
+    DBT_VALID_FROM AS VRSN_START_DATE,
+    DBT_VALID_TO AS VRSN_END_DATE,
+
+    DBT_VALID_FROM AS INSERT_DATE,
+
+    COALESCE(
+        DBT_VALID_TO,
+        DBT_VALID_FROM
+    ) AS UPDATE_DATE,
+
+    DBT_SCD_ID AS FACT_VERSION_ID,
+
+    CASE
+        WHEN DBT_VALID_TO IS NULL THEN TRUE
+        ELSE FALSE
+    END AS IS_CURRENT
+
+FROM {{ ref('walmart_fact_snapshot') }}

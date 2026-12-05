@@ -1,0 +1,76 @@
+version: 2
+
+models:
+
+  - name: walmart_date_dim
+    description: "SCD Type 1 date dimension."
+
+    columns:
+      - name: DATE_ID
+        data_tests:
+          - unique
+          - not_null
+
+  - name: walmart_store_dim
+    description: "SCD Type 1 store and department dimension."
+
+    columns:
+      - name: STORE_ID
+        data_tests:
+          - not_null
+
+      - name: DEPT_ID
+        data_tests:
+          - not_null
+
+      - name: STORE_TYPE
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['A', 'B', 'C']
+
+      - name: STORE_SIZE
+        data_tests:
+          - not_null
+
+  - name: walmart_fact_table
+    description: "SCD Type 2 historical Walmart sales fact table."
+
+    columns:
+      - name: FACT_VERSION_ID
+        data_tests:
+          - unique
+          - not_null
+
+      - name: STORE_ID
+        data_tests:
+          - not_null
+
+      - name: DEPT_ID
+        data_tests:
+          - not_null
+
+      - name: DATE_ID
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('walmart_date_dim')
+                field: DATE_ID
+
+      - name: STORE_WEEKLY_SALES
+        data_tests:
+          - not_null
+
+      - name: VRSN_START_DATE
+        data_tests:
+          - not_null
+
+      - name: IS_CURRENT
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [true, false]
+                quote: false

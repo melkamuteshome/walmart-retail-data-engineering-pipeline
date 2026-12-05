@@ -1,0 +1,39 @@
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+profiles.yml
+*.pem
+*.key
+*.p8
+
+# Python virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# dbt generated files
+target/
+logs/
+dbt_packages/
+.user.yml
+
+# Source datasets
+/department.csv
+/fact.csv
+/stores.csv
+/data/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary SQL archives
+/walmart_sql_scripts.zip
+/walmart_sql_scripts/

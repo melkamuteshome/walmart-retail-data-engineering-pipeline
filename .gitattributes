@@ -1,8 +1,8 @@
-# Exclude generated HTML reports from language statistics
-reports/*.html linguist-generated=true
+# Exclude generated HTML reports
+reports/** linguist-generated=true linguist-detectable=false
 
 # Recognize SQL source files
-*.sql linguist-language=SQL
+*.sql linguist-language=SQL linguist-detectable=true
 
 # Recognize Python source files
-*.py linguist-language=Python
+*.py linguist-language=Python linguist-detectable=true

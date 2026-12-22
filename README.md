@@ -343,7 +343,7 @@ isolated test environment.
 - Generated dbt artifacts and logs excluded from Git.
 - Isolated environment for SCD Type 2 testing.
 
-## Data Engineering Skills Demonstrated
+## Data Engineering Technologies & Practices
 
 - Cloud data warehousing
 - End-to-end ELT pipeline development

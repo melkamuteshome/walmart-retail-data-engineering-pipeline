@@ -369,14 +369,10 @@ isolated test environment.
 
 ## Author
 
-Melkamu Mengistnew Teshome, Ph.D.
+**Melkamu Teshome**
 
-Data Engineering | Data Science | Systems Engineering
+Data Engineer | Cloud Data Platforms | Analytics Engineering
 
-GitHub: https://github.com/melkamuteshome
+[GitHub Profile](https://github.com/melkamuteshome)
 
-## Disclaimer
 
-This project was developed for educational and
-professional portfolio purposes. It is not an official
-Walmart production system.

@@ -44,22 +44,64 @@ tracking, data quality validation, and visualization.
 
 ## End-to-End Architecture
 
+The platform follows a cloud-based ELT architecture built on Snowflake and dbt, integrating retail data ingestion, modular transformations, dimensional modeling, historical change tracking, automated data quality testing, and interactive business intelligence.
+
 ```mermaid
 flowchart TD
-    A[CSV Source Files] --> B[Snowflake RAW Layer]
-    B --> C[dbt Staging Models]
-    C --> D[Intermediate Transformation]
-    D --> E[Date Dimension - SCD Type 1]
-    D --> F[Store Dimension - SCD Type 1]
-    D --> G[dbt Snapshot - SCD Type 2]
-    G --> H[Walmart Fact Table]
-    E --> I[Python Analytics]
+    A["CSV Source Files"]
+    B["Snowflake - RAW Layer"]
+    C["dbt - Staging Models"]
+    D["Intermediate Transformation"]
+    E["Date Dimension - SCD Type 1"]
+    F["Store Dimension - SCD Type 1"]
+    G["dbt Snapshot - SCD Type 2"]
+    H["Walmart Fact Table"]
+    I["Python & Pandas Analytics"]
+    J["Plotly Visualization"]
+    K["10 Interactive HTML Reports"]
+    Q["dbt Data Quality Tests"]
+
+    A --> B --> C --> D
+    D --> E
+    D --> F
+    D --> G
+    G --> H
+    E --> I
     F --> I
     H --> I
-    I --> J[Pandas]
-    J --> K[Plotly]
-    K --> L[10 Interactive HTML Reports]
+    I --> J --> K
+    H -.-> Q
+
+    classDef source fill:#4285F4,color:#fff,stroke:#174EA6
+    classDef warehouse fill:#29B5E8,color:#000,stroke:#0078A8
+    classDef transformation fill:#FF694B,color:#000,stroke:#CC4422
+    classDef dimension fill:#8C4FFF,color:#fff,stroke:#6030B5
+    classDef history fill:#FF9900,color:#000,stroke:#D97706
+    classDef fact fill:#3F8624,color:#fff,stroke:#276419
+    classDef analytics fill:#4053D6,color:#fff,stroke:#283A9E
+    classDef dashboard fill:#FFD700,color:#000,stroke:#D4A900
+    classDef quality fill:#00897B,color:#fff,stroke:#00695C
+
+    class A source
+    class B warehouse
+    class C,D transformation
+    class E,F dimension
+    class G history
+    class H fact
+    class I,J analytics
+    class K dashboard
+    class Q quality
 ```
+
+### Architectural Design
+
+- **Data Ingestion:** Snowflake provides centralized storage for retail sales, store attributes, and economic indicators.
+- **Data Transformation:** Modular dbt models standardize, integrate, and transform source datasets.
+- **Dimensional Modeling:** Fact and dimension tables support multidimensional retail sales analysis.
+- **Historical Tracking:** dbt snapshots preserve historical versions of sales records using SCD Type 2.
+- **Data Quality:** Automated dbt tests validate data integrity and analytical models.
+- **Analytics:** Python and Pandas support data aggregation and analytical processing.
+- **Business Intelligence:** Plotly delivers ten interactive HTML reports for retail performance analysis.
 
 For additional details, see the
 [Architecture Documentation](docs/architecture.md).
